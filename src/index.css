@@ -1,0 +1,62 @@
+@import 'tailwindcss' source(none);
+@import './shared/styles/tokens.css';
+
+@source './';
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-sidebar: var(--sidebar);
+  --color-surface: var(--surface);
+  --color-hover: var(--hover);
+  --color-active: var(--active);
+  --color-foreground: var(--foreground);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-strong-border: var(--strong-border);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --text-meta: var(--ds-type-meta);
+  --text-ui: var(--ds-type-ui);
+  --radius-control: var(--ds-radius-control);
+  --radius-surface: var(--ds-radius-surface);
+  --spacing: var(--unit);
+  --breakpoint-shell: 56rem;
+}
+
+@layer base {
+  body {
+    min-inline-size: 0;
+    background: var(--canvas);
+    color: var(--foreground);
+    font: var(--text-base) / 1.55 var(--font-body);
+  }
+
+  :focus-visible {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: var(--focus-offset);
+  }
+
+  h1,
+  h2 {
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a,
+  button,
+  select {
+    transition:
+      background-color var(--duration-interactive),
+      color var(--duration-interactive);
+  }
+}
+
+.ds-icon-button {
+  padding-inline: 0;
+}

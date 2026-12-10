@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.cache/
+.vite/
+.agents/
+.aws/
+.codex/
+pnpm-lock.yaml
+
+# Preserve the layout of repository documentation.
+*.md

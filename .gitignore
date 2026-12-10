@@ -1,0 +1,23 @@
+# Dependencies and generated artifacts
+node_modules/
+dist/
+coverage/
+.cache/
+.vite/
+*.tsbuildinfo
+*.log
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Local operating system and workspace state
+.DS_Store
+/.agents/
+/.aws/
+/.codex/
+
+# Supabase CLI local metadata
+supabase/.branches/
+supabase/.temp/
