@@ -24,3 +24,8 @@ DevSpace is a production-oriented personal workspace for developers. Before impl
 4. Update affected docs and keep [project status](docs/PROJECT_STATUS.md) current. Record proposed decisions and owner-approved changes in the [decision log](docs/DECISION_LOG.md).
 
 Work is done when the active milestone's deliverables and acceptance criteria are met, applicable checks have evidence, scope and security have been reviewed, and the next milestone remains gated by its documented prerequisites.
+
+## Codex and Antigravity
+
+- Codex coordinates development, owns architecture and core implementation, and reviews the integrated result. Delegate suitable frontend and QA work through Orca to one `antigravity` worker at a time. The project owner approves scope, major architectural decisions, and the final merge.
+- Follow the [agent workflow](docs/AGENT_WORKFLOW.md) for task briefs, worktree placement, result delivery, recovery, and quality gates. The repository's product, architecture, security, and milestone rules take precedence over general role assignments.
