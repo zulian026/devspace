@@ -11,7 +11,7 @@ import {
 import { StrictMode } from 'react';
 import { afterEach, beforeEach, expect, test } from 'vitest';
 import { App } from '../../app/App';
-import { sessionFor, testClient } from './test-client';
+import { sampleWorkspace, sessionFor, testClient } from './test-client';
 import { safeDestination } from './validation';
 
 beforeEach(() => {
@@ -45,7 +45,8 @@ const field = (name: string, value: string) =>
   });
 
 test('waits for session restoration and preserves a login return destination', async () => {
-  const sdk = visit('/notes');
+  const notes = '/w/' + sampleWorkspace.id + '/notes';
+  const sdk = visit(notes);
   expect(screen.getByRole('status').textContent).toContain('Restoring');
   expect(screen.queryByRole('heading', { name: 'Notes' })).toBeNull();
   await screen.findByRole('heading', { name: 'Sign in' });
@@ -60,7 +61,7 @@ test('waits for session restoration and preserves a login return destination', a
   ).toBe('text');
   fireEvent.click(button('Sign in'));
   await screen.findByRole('heading', { name: 'Notes' });
-  expect(window.location.pathname).toBe('/notes');
+  expect(window.location.pathname).toBe(notes);
 });
 
 test('does not overwrite a later sign-out with a stale restored session', async () => {

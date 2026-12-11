@@ -1,3 +1,4 @@
+import { isWorkspaceId } from '../../shared/lib/workspace-path';
 import { z } from 'zod';
 
 export const emailField = z
@@ -74,6 +75,13 @@ export function safeDestination(candidate: unknown) {
     '/utilities',
     '/settings',
     '/settings/profile',
+    '/onboarding',
+    '/workspaces',
+    '/workspaces/new',
   ];
-  return destinations.includes(path) ? path : '/';
+  const scoped =
+    /^\/w\/([^/]+)(?:\/(projects|snippets|notes|settings(?:\/delete)?))?$/.exec(
+      path,
+    );
+  return destinations.includes(path) || isWorkspaceId(scoped?.[1]) ? path : '/';
 }

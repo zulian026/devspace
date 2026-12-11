@@ -61,3 +61,7 @@ The app layer composes auth and protected shell routes. Shared UI stays independ
 ## Milestone 4.0 additions
 
 The workspace migration is in `supabase/migrations/`. Its pgTAP suite sits beside the unchanged profile suite in `supabase/tests/database/`. Workspace table types extend the database type artifact with provisional entries in `src/shared/lib/supabase/database.types.ts`. The frontend remains on the existing previews. See [workspace data model](WORKSPACE_PROJECT_DATA_MODEL.md).
+
+## Milestone 4.1 additions
+
+`src/app/WorkspaceApp.tsx` is the lazy authenticated route branch. `src/app/providers/AccountQueries.tsx` owns the private QueryClient. `src/features/workspaces/` contains the workspace service and state, route guards, form pages, switcher and integration-style component tests. `src/shared/lib/workspace-path.ts` defines shared route identity validation. [Workspace management](WORKSPACE_MANAGEMENT.md)

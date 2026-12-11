@@ -74,3 +74,7 @@ Node 26.13.0, pnpm 12.16.1, React 19.3.1, Vite 8.4.1, and Vitest 5.1.2 remain in
 The existing direct pins and toolchain remain unchanged. Native forms and feature-local state cover current needs, so no form framework, server cache or global store is required. See [project status](PROJECT_STATUS.md) for measured bundle output.
 
 The current lockfile also pins Supabase CLI 3.5.0 as a development dependency. Use `pnpm exec supabase` for linked migrations and type generation with the required authorization. The CLI is not a browser dependency. The generated TypeScript schema is imported as a type by the Supabase SDK adapter.
+
+## Milestone 4.1 addition
+
+`@tanstack/react-query` 5.108.7 (MIT) adds account-scoped collection caching, mutation lifecycle and request cancellation. Registry metadata declares React 18 or 19 support and pins `@tanstack/query-core` 5.108.7. Local state would require owning cache invalidation and cancellation in each consumer. No devtools, form framework or persistent cache was added. The protected branch loads Query with the workspace shell. [Measured build](PROJECT_STATUS.md#milestone-41-workspace-management)

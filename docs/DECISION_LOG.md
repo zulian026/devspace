@@ -95,4 +95,24 @@ Owner feedback supersedes the centered frame treatment. DevSpace fills the brows
 - **Scope and identity.** Follow the confirmed personal ownership model and table names. Store the owner only on the workspace, with composite keys for descendant integrity and an authenticated database default. No resources are auto-created at signup.
 - **Status and ordering.** Use constrained text with the approved fixed status and priority values. Use nonnegative task positions and deterministic ties, retaining chronological order as a separate list option. Defer reorder orchestration to M4.4.
 - **Deletion and audit fields.** Use PostgreSQL 15+ column-specific milestone detachment. Keep physical cascades and protect managed fields by column grants. Reuse the existing invoker timestamp trigger; no change to applied SQL.
-- **Verification.** The PostgreSQL WASM QA runner was isolated from the repository and hosted project. The app retains all existing dependency pins. The actual Supabase API and generated hosted schema remain follow-up before closure. [Milestone status](PROJECT_STATUS.md)
+- **Verification.** The PostgreSQL WASM QA runner was isolated from the repository and hosted project. The app retains all existing dependency pins. The linked schema verification and hosted Data API evidence are recorded below. [Milestone status](PROJECT_STATUS.md)
+
+## Milestone 4.0 hosted verification decisions
+
+- **Metadata access.** Use CLI read-only transaction mode for the linked catalog. The CLI reports the main branch as `production`; metadata inspection requires no approval of changes to that branch.
+- **Generated provenance.** Compare formatted CLI output from the linked Supabase schema with the working tree. The current definitions match, so preserve the file.
+- **Integration gate.** Keep write verification separate and opt-in. The runner uses two disposable verified accounts and per-run fixtures. The final independent hosted run exited 0, covering anonymous denial, two-account CRUD and isolation, scope integrity, immutable fields, cascades and fixture cleanup. Close M4.0 on this evidence together with the verified catalog, generated types, 123 isolated pgTAP checks and 30 passing application tests. M4.1 requires separate approval. [Project status](PROJECT_STATUS.md)
+
+## Milestone 4.1 decisions
+
+- Validate the active workspace against the existing account collection. Use explicit workspace routes, with a last-accessible UUID and creation-ordered fallback for root navigation. Keep global settings and utilities outside the workspace route.
+- Use one non-persistent QueryClient per authenticated identity with exact workspace-list invalidation. Bind each write to the originating session and require a returned row or ID before reporting success.
+- Use native disclosure links for switching and a dedicated typed-confirmation route for deletion. Store the preferred task view while its UI behavior remains scheduled for M4.4.
+- Load the signed-in app branch and workspace form pages separately. The entry remains above Vite's chunk warning and that threshold is unchanged. The hosted service check, component tests and guest browser check are distinct evidence. [Workspace management](WORKSPACE_MANAGEMENT.md)
+
+## Milestone 4.1 remediation decisions
+
+- Preserve allowlisted login destinations for fresh guest visits. Clear the previous session's destination when the auth adapter observes sign-out. Keep workspace access and the generic unavailable screen governed by the current account's workspace collection and database policies.
+- Let the workspace route observe confirmed deletion in its account-scoped mutation cache. Match the originating history entry and workspace so a late completion cannot redirect a different page or identity. Resolve the post-delete destination through the existing workspace entry route.
+- Keep Workspace settings as the second overview shortcut and retain global Appearance settings. The owner approved remediation, applying the reviewed UI hunks without a Git merge, and rerunning the browser and RLS checks on the development environment with disposable fixtures only. [Verification record](PROJECT_STATUS.md#m41-remediation-and-re-verification)
+- The owner accepted the remediation and approved formal M4.1 closure pending the final repository checks. Approval of the checkpoint plan, child worktree cleanup, and M4.2 start are separate decisions. [Closure record](PROJECT_STATUS.md#m41-closure-and-checkpoint-audit)

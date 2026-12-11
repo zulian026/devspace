@@ -73,3 +73,7 @@ The owner verified the hosted development auth and profile flows. Vite now disab
 ## Milestone 4.0 data boundary
 
 The app continues to use the Milestone 3 identity, profile and preview surfaces. The new relational foundation lives in PostgreSQL. A workspace owns projects and the project resources carry mandatory scope coordinates validated by composite foreign keys. RLS follows the workspace owner and column grants restrict mutations. Feature queries, workspace selection, frontend cache integration and onboarding will enter in later authorized sub-milestones. [Implemented data model](WORKSPACE_PROJECT_DATA_MODEL.md)
+
+## Milestone 4.1 workspace boundary
+
+The signed-in route branch loads the workspace shell and an identity-scoped QueryClient. The workspace collection is keyed by account, and the active workspace is derived from its validated URL or a saved per-account UUID. Legacy preview URLs resolve a workspace before navigation. Global preferences and utilities remain independent. Route-level lazy loading separates the protected shell and workspace forms from the entry bundle. [Workspace management](WORKSPACE_MANAGEMENT.md)

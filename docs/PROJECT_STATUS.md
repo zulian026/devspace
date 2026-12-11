@@ -2,11 +2,11 @@
 
 | Item | Status |
 | --- | --- |
-| Current milestone | M4.0 Database & Data Architecture is implemented and SQL-tested. The authorized Supabase target, Data API and target-generated types still need verification. |
-| Completed milestones | M0 Product Discovery & Architecture, M1 Project Foundation including M1.1, and M3 Authentication & User Management. |
-| Carried forward | The owner authorized M3 after verification of the M2 React Router foundation. The full M2 authenticated shell and seven-viewport visual checklist remain open. |
-| Pending milestones | Verify the M4.0 target, then seek owner approval for M4.1. M2 visual acceptance, hosted CI and deployment CSP remain separate follow-up items. |
-| Implementation and release | The React shell, module previews, themes, Supabase-backed authentication adapter, profile UI and private profile migration are implemented. Workspace data and deployment remain pending. |
+| Current milestone | M4.1 Workspace Management is complete with owner approval. The Git checkpoint awaits plan approval. |
+| Completed milestones | M0 Product Discovery & Architecture, M1 Project Foundation including M1.1, M3 Authentication & User Management, M4.0 Database & Data Architecture, and M4.1 Workspace Management. |
+| Carried forward | The owner authorized M3 after verification of the M2 React Router foundation. The carried-forward authenticated shell checks were rerun in Chromium during M4.1 remediation. |
+| Pending milestones | M4.2 requires separate owner approval. Hosted CI and deployment CSP remain separate. |
+| Implementation and release | The React shell, module previews, themes, Supabase-backed authentication adapter, profile UI and private profile migration are implemented. Workspace onboarding, CRUD, settings and selection are available. Other product modules and deployment remain pending. |
 
 ## Architecture baseline
 
@@ -120,9 +120,9 @@ The project owner confirmed the hosted development project, Supabase URL and pub
 
 ### Closure and follow-up
 
-The owner evidence and independent checks meet the M3 acceptance criteria for the development environment. At M3 closure, the independent database test run and hosted CI remained outstanding. The M4.0 evidence below records the subsequent profile SQL run. M2's full authenticated visual matrix remains open at 1920 × 1080, 1440 × 900, 1366 × 768, 1024 × 768, 768 × 1024, 390 × 844 and 360 × 800, including compact and expanded navigation, visible focus and short-viewport footer access. This matrix is a separate M2 acceptance requirement. CSP and the Vite chunk-size warning remain release and performance follow-up. [Browser checklist](TESTING_STRATEGY.md#milestone-2-browser-verification) · [Roadmap](DEVELOPMENT_ROADMAP.md)
+The owner evidence and independent checks meet the M3 acceptance criteria for the development environment. At M3 closure, the independent database test run, hosted CI, and M2 authenticated visual matrix remained outstanding. The later M4.0 and M4.1 records document the SQL and browser evidence, respectively. CSP and the Vite chunk-size warning remain release and performance follow-up. [Browser checklist](TESTING_STRATEGY.md#milestone-2-browser-verification) · [Roadmap](DEVELOPMENT_ROADMAP.md)
 
-## Milestone 4.0 database implementation
+## Milestone 4.0 database implementation (historical evidence)
 
 | Check | Agent-executed result |
 | --- | --- |
@@ -136,3 +136,74 @@ The owner evidence and independent checks meet the M3 acceptance criteria for th
 | Supabase and version control | No hosted migration or live Data API test was executed and no owner verification for M4.0 has been recorded. The target PostgreSQL version and authoritative type generation remain open. Migration files are versioned by filename; the checkout is still on an unborn `main` with no commits. |
 
 The independent profile pgTAP suite now has passing isolated PostgreSQL evidence. Hosted CI, the M2 visual matrix, deployment CSP, and bundle follow-up remain open. Review the linked development migration, test with actual authenticated and anonymous Data API sessions, and regenerate target types before closure. Milestone 4.1 requires explicit approval. [Apply and verify the workspace migration](SUPABASE_SETUP.md#milestone-40-workspace-migration)
+
+## Milestone 4.0 hosted verification and closure assessment
+
+| Check | Evidence and attribution |
+| --- | --- |
+| Owner acceptance | The owner accepted the implementation and isolated SQL checks. The owner subsequently reported completing the hosted Data API runner. |
+| Target and catalog | The CLI link matches the configured origin. The CLI classified the linked project as `production` and refused the first query invocation without confirmation. The supported `--read-only` command succeeded with exit 0. PostgreSQL reports 17.12, both migration versions, all seven tables with RLS, and an enabled profile signup trigger. All seven tables match the isolated schema for effective browser grants, policies, and scoped key definitions. The agent performed metadata reads only. |
+| Generated types | `pnpm exec supabase gen types --remote --lang typescript --schema public` exited 0. Output includes all seven tables and matches the current artifact byte for byte after formatting. No replacement was needed. |
+| Independent hosted Data API | Publishable-key reads with synthetic IDs were denied on all seven tables with `42501`. The read-only check exited 0. Neither dedicated test credentials nor explicit approval for fixture writes on the classified target were available. The runner was syntax/type/lint checked and its no-opt-in exit was verified. No hosted fixtures were created, mutated or deleted by the agent. |
+| Frozen install and application gate | `pnpm install --frozen-lockfile` and `pnpm check` exited 0. Formatting, ESLint, strict TypeScript, 30 Vitest tests in five files and Vite build passed. Build duration 1.28 s. JS and CSS sizes match the previous baseline. |
+| Dependency audit | `pnpm audit --json` exited 0 with zero advisories for the existing lockfile. No dependencies were added. |
+| Git | `main` now has commit history. Both migrations and both pgTAP suites are tracked. The closure work adds a catalog query and opt-in SDK runner. The local browser environment, test credentials file path and linked CLI metadata are ignored. No commits or pushes were made by the agent. |
+
+### Final closure evidence
+
+| Check | Verified outcome |
+| --- | --- |
+| Owner-reported run | The owner reported a successful hosted runner execution. The result below is from an independent rerun using the existing opt-in test configuration. |
+| Hosted catalog and types | The read-only catalog check exited 0 on PostgreSQL 17.12. Both migrations are recorded, RLS is enabled on all seven tables, and the profile signup trigger is enabled. Fresh linked type generation exited 0 and matched the repository artifact after formatting. |
+| Hosted Data API | The opt-in SDK runner exited **0** and reported `Hosted Data API matrix passed; created workspaces cleaned up.` Both distinct verified accounts authenticated, read their own profiles and managed their own fixtures. Anonymous reads and writes were denied, cross-account requests were denied or affected zero rows, and forbidden changes left data intact. Cross-project references, duplicate links and protected-column updates were rejected. Cascade and selective detachment checks passed, unrelated fixtures remained visible to their owners, and the runner confirmed workspace cleanup. |
+| Isolated SQL and application gate | The previous **123 pgTAP** checks remain on record (15 profile and 108 workspace checks). The final `pnpm check` exited **0** with **30 application tests** passing across five files. |
+| Git and privacy | Both migrations, policy suites and generated types were preserved. `.env.local` and `.env.integration.local` remain ignored and untracked. The final record excludes credentials, tokens and account identifiers. |
+
+**Milestone 4.0 is complete.** The reviewed closure checks had no unresolved security-critical findings. Milestone 4.1 and the carried-forward M2 browser checks are recorded below. Hosted CI and deployment CSP remain separate.
+
+## Milestone 4.1 Workspace Management
+
+The recorded M4.0 hosted runner exited 0 with fixture cleanup, meeting the prerequisite for workspace mutations. The worktree retains the same applied migrations, SQL policies and generated type artifact.
+
+| Check | Result |
+| --- | --- |
+| Dependencies | TanStack Query 5.108.7 with React 19 support. Frozen installation exited 0. The registry audit exited 0 with zero advisories in the inspected lockfile. Seven direct runtime dependencies. |
+| Local quality gate | `pnpm check` exited 0, including format, lint, strict TypeScript, 40 tests in six files and production build. Existing auth, navigation, profile and theme regressions remain covered. |
+| Hosted service | Two confirmed development accounts exercised the actual workspace service. Create, list, settings, confirmed delete, cross-account isolation and cleanup passed with exit 0. This check did not drive the browser UI. |
+| Browser | Production preview redirected a signed-out workspace settings deep link to login. Login keyboard validation, Light/System-to-Dark control and lack of horizontal overflow were checked at 1366 × 768 and 360 × 800. The inspected tab reported zero console errors. The browser had no authenticated test session. |
+| Performance | Guest entry 582.84 kB (169.73 kB gzip). Protected branch 62.57 kB (18.92 kB gzip) and workspace form chunk 7.43 kB (2.41 kB gzip). Total JS 652.84 kB (191.06 kB gzip). CSS 23.42 kB (5.73 kB gzip). Final build 1.20 s. The M4.0 entry was 595.60 kB (172.82 kB gzip); splitting reduces guest startup JS while the full feature increases the bundle total. The Vite warning above 500 kB remains. |
+
+The earlier M4.1 evidence left the [signed-in browser checklist](WORKSPACE_MANAGEMENT.md#remaining-signed-in-browser-checks) open. The remediation and re-verification below supersede that gap. M4.2 has not started.
+
+### M4.1 remediation and re-verification
+
+The first signed-in Chromium run found a stale return destination after sign-out, an intermittent deletion navigation failure, mobile Settings overflow, a skipped first keyboard focus target, and a missing favicon. It also found that the M2 checklist still named the older Appearance shortcut. The checklist now follows the approved workspace-scoped overview.
+
+The routing and deletion regressions failed in four deterministic cases on a temporary copy of the original baseline and passed with the remediation. The deletion tests hold the form observer's success callback while the route handles the mutation-cache result. The approved development Data API matrix passed with two verified accounts and an anonymous client and removed its isolated fixtures. The database migrations and policies were unchanged.
+
+One Antigravity worker verified a checksum-matched baseline in the isolated `m41-ui-remediation` Git worktree. The worker used a synthetic loopback backend in Chromium dev and preview to verify long-name wrapping, skip-link and route focus, and the favicon. Codex reviewed and applied only those hunks after owner approval. The integrated `pnpm check` passed formatting, ESLint, strict TypeScript, 45 tests in six files, and the production build. The existing Vite chunk-size warning and Node experimental localStorage warning remained.
+
+The integrated signed-in Chromium 159 run passed W1–W7 on the approved development environment. Both account-switch directions opened the new account's own workspace, both deletion fallbacks worked, and foreign and missing workspaces displayed the same recovery screen. Simulated browser responses separately checked loading, retry, pending saves, and recoverable save and deletion errors. Long-name Settings and delete confirmation had zero horizontal overflow at 360 × 800 and 390 × 844. The run also checked overview reflow at the seven M2 sizes and 1024 × 500, 200% zoom, working keyboard focus, light and dark appearance, and direct routes in dev and preview. The favicon returned HTTP 200 in both environments, with no unexpected origins or browser errors. Account A started and finished with zero workspaces. Account B retained its two pre-existing workspaces.
+
+### M4.1 closure and checkpoint audit
+
+The owner accepted remediation and approved formal M4.1 closure. The Git checkpoint, cleanup of the retained Antigravity worktree, and M4.2 start each await separate approval.
+
+| Check | Recorded result |
+| --- | --- |
+| W1 · Authentication and onboarding | Pass. Protected entry, empty-account onboarding and restored session verified live. Simulated list responses covered loading, failure and retry. |
+| W2 · Workspace creation and navigation | Pass. Created two disposable workspaces. Both rail modes, scoped URL precedence, refresh, Back/Forward and direct settings entry worked. |
+| W3 · Settings and feedback | Pass. Name, description, and task view persisted and updated the visible workspace. Simulated responses covered pending and failed saves. |
+| W4 · Account boundaries | Pass. Both account switches opened the incoming account's workspace. Fresh guest deep links worked. Foreign and missing workspaces gave the same unavailable screen. |
+| W5 · Deletion and recovery | Pass. Exact confirmation, cancellation, remaining-workspace fallback and final onboarding verified live. A simulated delete failure preserved the route and fixtures. |
+| W6 · Responsive behavior | Pass. Long-name Settings and confirmation showed zero horizontal overflow at 360 × 800 and 390 × 844. Desktop, onboarding and management layouts, 200% zoom and disclosure focus were verified. |
+| W7 · Browser diagnostics | Pass. Favicon returned HTTP 200 in Vite dev and production preview. Chromium saw zero console errors, failed requests, HTTP errors or unexpected origins. |
+| M2 V1 · Layout | Pass. Seven viewport sizes and 1024 × 500 checked. Overview shortcuts lead to Projects and Workspace settings. |
+| M2 V2 · Keyboard and focus | Pass. Initial Tab reaches the skip link on root and restored routes. Skip activation, mobile disclosure, Escape, route focus and browser history worked. |
+| M2 V3 · Appearance and reflow | Pass. Light, Dark, System, preference reload, live System changes, 200% zoom and reduced motion checked. |
+| M2 V4 · Vite dev direct routes | Pass. Module routes resolved within the workspace. Utilities and global Settings remained global. Unknown routes showed recovery navigation. |
+| M2 V5 · Production preview | Pass. Verified core routes, CSS, titles, theme behavior, and browser diagnostics in a fresh production build. |
+
+Browser and hosted Data API evidence above came from the remediation run on the approved development target. The local pgTAP suite was last run in isolation during M4.0. Hosted CI, fresh local pgTAP, cross-browser checks, and deployment CSP verification were outside the M4.1 finalization run. The existing Vite entry-chunk warning and Node experimental localStorage warning remain.
+
+Finalization reran `pnpm install --frozen-lockfile`, `pnpm check`, and `git diff --check` on Node.js 26.13.0 and pnpm 12.16.1. All passed, including 45 tests across six files and a production build. The Vite entry chunk measured 582.96 kB minified and 169.80 kB gzip. The audit found the Antigravity UI changes in `main`, no unique child commits or source hunks, and no credential, environment, or browser artifact candidates. The three proposed checkpoint patches reproduced the candidate tree on an isolated copy of `HEAD`.

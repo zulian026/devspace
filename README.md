@@ -4,7 +4,7 @@
 
 DevSpace is a planned open-source web application for individual developers to organize software projects, code snippets, and technical notes and use common developer utilities from the same workspace.
 
-DevSpace provides a responsive workspace shell, module preview pages, and browser-local appearance preferences. The project owner approved the Milestone 2 technical foundation for Milestone 3. The project owner verified authentication, profile editing and cross-account RLS isolation on the hosted development project. The closure audit records independent local checks and separate Milestone 2 visual follow-up. Milestone 4.0 adds the workspace and project database foundation. Both migration suites pass in isolated PostgreSQL. Supabase target application and Data API verification are pending. See [project status](docs/PROJECT_STATUS.md).
+DevSpace provides a responsive workspace shell, module preview pages, and browser-local appearance preferences. The project owner approved the Milestone 2 technical foundation for Milestone 3. The project owner verified authentication, profile editing and cross-account RLS isolation on the hosted development project. The closure audit records independent local checks and separate Milestone 2 visual follow-up. Milestone 4.0 adds the workspace and project database foundation. Both migration suites pass in isolated PostgreSQL. The linked Supabase catalog and generated schema types are verified. The hosted two-account Data API and cleanup checks passed, completing Milestone 4.0. Milestone 4.1 adds Supabase-backed workspace onboarding, selection, settings and deletion. Signed-in Chromium verification passed after remediation. See [project status](docs/PROJECT_STATUS.md).
 
 ## Local development
 
@@ -45,6 +45,7 @@ Set the development Supabase API origin and publishable key in `.env.local`. Bot
 | [Architecture](docs/ARCHITECTURE.md) | System, data flow, routing, and state |
 | [Technology stack](docs/TECH_STACK.md) | Adoption timing and dependency trade-offs |
 | [Database design](docs/DATABASE_DESIGN.md) | Conceptual schema, ownership, and deletion |
+| [Workspace management](docs/WORKSPACE_MANAGEMENT.md) | Routes, account cache, workspace operations and verification |
 | [Workspace and project data model](docs/WORKSPACE_PROJECT_DATA_MODEL.md) | Implemented schema, authorization, ordering, and verification |
 | [Design direction](docs/DESIGN_DIRECTION.md) | Layout, themes, interaction, and accessibility |
 | [Design system](docs/DESIGN_SYSTEM.md) | Implemented tokens, primitives, theme, and shell conventions |

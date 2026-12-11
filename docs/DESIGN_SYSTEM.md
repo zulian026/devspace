@@ -1,6 +1,6 @@
 # DevSpace design system
 
-DevSpace uses an edge-to-edge workspace with a floating, theme-aware navigation rail and a neutral content canvas. The overview uses individual preview cards on a neutral workspace surface. Projects and Appearance have dedicated shortcut panels below the directory. Expanding the rail reveals navigation labels and the local preview context.
+DevSpace uses an edge-to-edge workspace with a floating, theme-aware navigation rail and a neutral content canvas. The overview uses individual preview cards on a neutral workspace surface. Projects and Workspace settings have dedicated shortcut panels below the directory. Appearance remains available under global Settings. Expanding the rail reveals navigation labels and the local preview context.
 
 ## Semantic tokens
 
@@ -62,3 +62,7 @@ Reduced-motion preference disables optional transitions and spinner rotation. No
 ## Authentication and account
 
 Auth screens use the workspace brand, shared native controls and a single fluid column capped at 400 px. Field labels, autocomplete, form-level errors and status messages provide the interaction contract. Links and buttons retain tokenized focus indicators. The profile surface pairs an editable display name with the read-only identity email. Compact navigation uses named profile and sign-out controls. Expanded navigation and mobile disclosure expose the same actions.
+
+## Workspace management patterns
+
+The floating rail uses a native disclosure for workspace links and displays the active workspace with a compact initial mark. The disclosure has a bounded scrollable list, explicit actions, and keyboard dismissal. Mobile places it within the existing navigation disclosure. Management uses a list with separators. Settings uses labeled native controls and inline validation. Permanent deletion uses a dedicated confirmation route with the exact workspace name and a destructive action. Theme tokens and existing focus indicators are shared with the rest of the shell.

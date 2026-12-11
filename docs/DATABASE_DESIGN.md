@@ -83,3 +83,7 @@ The project owner confirmed applying the migration, enabling RLS and exercising 
 ## Milestone 4.0 implemented schema
 
 The versioned migration adds `workspaces`, `projects`, `project_milestones`, `tasks`, `task_labels` and `task_label_links` with the approved composite ancestry. `tasks.position` supplements the chronological order with persistent lane ordering. Milestones and labels have managed timestamps, and milestones have optional descriptions. Timeline fields remain `date`. No progress value is stored. See the [implemented schema and ER diagram](WORKSPACE_PROJECT_DATA_MODEL.md).
+
+### Hosted schema evidence
+
+The read-only linked catalog returned PostgreSQL 17.12, both versioned migrations, RLS on all seven application tables, the enabled profile signup trigger, and the scoped foreign keys with the expected delete actions. A fresh Supabase CLI generation matched the repository type artifact byte for byte after formatting. The authorized hosted mutation matrix passed at M4.0 closure and again during M4.1 remediation. [Project status](PROJECT_STATUS.md)

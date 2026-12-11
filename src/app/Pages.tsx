@@ -1,5 +1,7 @@
-import { Link } from 'react-router';
+import { Link, useOutletContext } from 'react-router';
 import { ArrowUpRight, Compass, FolderKanban, Settings2 } from 'lucide-react';
+import { workspacePath } from '../shared/lib/workspace-path';
+import type { Workspace } from '../features/workspaces/workspace-service';
 import type { ReactNode } from 'react';
 import { EmptyState } from '../shared/ui/States';
 import { modules } from './routes';
@@ -10,22 +12,26 @@ export function PageHeader({
   children,
 }: {
   title: string;
-  children: ReactNode;
+  children?: ReactNode;
 }) {
   return (
     <div className="mb-7">
       <h1 className="ds-page-heading">{title}</h1>
-      <p className="mt-2 max-w-prose text-secondary">{children}</p>
+      {children && (
+        <p className="mt-2 max-w-prose wrap-anywhere text-secondary">
+          {children}
+        </p>
+      )}
     </div>
   );
 }
 
 export function OverviewPage() {
+  const workspace = useOutletContext<Workspace>();
+  const root = workspacePath(workspace.id);
   return (
     <div className="ds-overview">
-      <PageHeader title="Your developer workspace">
-        Everything developers need, in one workspace.
-      </PageHeader>
+      <PageHeader title={workspace.name}>{workspace.description}</PageHeader>
       <section aria-labelledby="modules-heading">
         <h2
           id="modules-heading"
@@ -36,7 +42,10 @@ export function OverviewPage() {
         <ul className="ds-module-list">
           {modules.map(({ href, title, description, icon: Icon }) => (
             <li key={href}>
-              <Link to={href} className="ds-module-row">
+              <Link
+                to={href === '/utilities' ? href : root + href}
+                className="ds-module-row"
+              >
                 <span className="ds-module-icon">
                   <Icon className="size-4" aria-hidden="true" />
                 </span>
@@ -51,7 +60,10 @@ export function OverviewPage() {
         </ul>
       </section>
       <nav aria-label="Workspace shortcuts" className="ds-overview-shortcuts">
-        <Link to="/projects" className="ds-shortcut ds-overview-projects">
+        <Link
+          to={root + '/projects'}
+          className="ds-shortcut ds-overview-projects"
+        >
           <span className="ds-shortcut-icon">
             <FolderKanban aria-hidden="true" className="size-5" />
           </span>
@@ -63,14 +75,14 @@ export function OverviewPage() {
           </span>
           <ArrowUpRight aria-hidden="true" className="ds-shortcut-arrow" />
         </Link>
-        <Link to="/settings" className="ds-shortcut">
+        <Link to={root + '/settings'} className="ds-shortcut">
           <span className="ds-shortcut-icon">
             <Settings2 aria-hidden="true" className="size-5" />
           </span>
           <span className="ds-shortcut-copy">
-            <span className="ds-shortcut-title">Appearance</span>
+            <span className="ds-shortcut-title">Workspace settings</span>
             <span className="ds-module-description">
-              Set a theme for this browser.
+              Edit the workspace name, description, and preferences.
             </span>
           </span>
           <ArrowUpRight aria-hidden="true" className="ds-shortcut-arrow" />
@@ -80,8 +92,16 @@ export function OverviewPage() {
   );
 }
 
-export function ModulePage({ module }: { module: (typeof modules)[number] }) {
+export function ModulePage({
+  module,
+  scoped = false,
+}: {
+  module: (typeof modules)[number];
+  scoped?: boolean;
+}) {
+  const workspace = useOutletContext<Workspace | null>();
   const Icon = module.icon;
+  const root = scoped && workspace ? workspacePath(workspace.id) : '/';
   return (
     <>
       <PageHeader title={module.title}>{module.description}</PageHeader>
@@ -91,7 +111,7 @@ export function ModulePage({ module }: { module: (typeof modules)[number] }) {
         icon={<Icon className="size-5" aria-hidden="true" />}
       >
         <Link
-          to="/"
+          to={root}
           className="inline-flex min-h-9 items-center font-medium text-accent-text underline underline-offset-4"
         >
           Back to overview

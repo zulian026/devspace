@@ -73,3 +73,31 @@ pnpm exec supabase gen types --remote --lang typescript --schema public > "$type
 After successful generation, inspect the temporary file for the six tables and the existing profile, replace `src/shared/lib/supabase/database.types.ts`, format it, and run `pnpm check`. The CLI commands without `--remote` target the local stack. Do not repair remote history or reset hosted data to apply this migration.
 
 Verify Data API behavior using an anonymous client and two disposable user sessions on the approved development target. Check owner-default creation, mutation with `RETURNING`/select, protected fields, reads and mutation counts across users, rejection of sibling-project milestone and label references, and milestone deletion that preserves tasks. Use narrowly scoped fixtures and touch only records created for the smoke test. Do not use a service-role key as a test subject. Record the target version, migration verification and test outcomes without identifiers, tokens or project secrets. [CLI target options](https://supabase.com/docs/guides/local-development/cli/migrating-to-v3) · [RLS matrix](WORKSPACE_PROJECT_DATA_MODEL.md#ownership-rls-and-effective-grants)
+
+## Opt-in hosted Data API verification
+
+From the project root, confirm in the Supabase Dashboard that the configured origin is approved for development test writes. The CLI can label a linked project's main branch `production`. Do not infer that it is a development environment from matching URLs alone. A catalog inspection can be performed without authorizing writes:
+
+```sh
+SUPABASE_TELEMETRY_DISABLED=1 pnpm exec supabase db query --remote --read-only --file supabase/verification/hosted_catalog.sql --output-format json
+```
+
+The catalog reports metadata only. Verify both versions, all seven tables, RLS, policies, effective grants, foreign keys and the enabled profile trigger. Generate types into a temporary file as described above and compare the formatted artifact with the repository before replacing it.
+
+For the mutation matrix, use two dedicated, distinct, verified accounts in that approved development project. Put only the following values in the ignored `.env.integration.local`. Use a private editor or another secure local mechanism and restrict file access. Do not enter credentials directly into terminal commands.
+
+```dotenv
+DEVSPACE_TEST_TARGET_ORIGIN=
+DEVSPACE_TEST_EMAIL_A=
+DEVSPACE_TEST_PASSWORD_A=
+DEVSPACE_TEST_EMAIL_B=
+DEVSPACE_TEST_PASSWORD_B=
+```
+
+Set the target origin to the same HTTPS origin as the browser configuration in `.env.local`, without a trailing slash. Run:
+
+```sh
+node --env-file=.env.local --env-file=.env.integration.local supabase/verification/data_api.ts --run
+```
+
+The runner uses the public key, requires confirmed sign-in for both accounts, tests actual PostgREST reads and writes, and attempts cleanup in a finalization step. Success is exit 0 and a cleanup confirmation. It does not run from `pnpm check`. On failure, investigate the named stage. If cleanup reports a remaining workspace, inspect the exact fixture name and UUID under the test owner. If a timeout or process interruption prevented discovery, use the printed `devspace-verify-…` prefix to locate this run's exact workspace names. Remove only fixtures from that run. Keep credentials and tokens out of issue reports.

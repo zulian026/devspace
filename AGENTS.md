@@ -18,7 +18,7 @@ DevSpace is a production-oriented personal workspace for developers. Before impl
 
 ## Milestone workflow
 
-1. Check the current working tree and preserve user changes. Identify the active milestone, prerequisites, and acceptance criteria before editing. Milestone 3 is complete. Milestone 4.0 has owner approval. Milestone 4.1 requires explicit owner approval. Track the remaining Milestone 2 visual evidence in project status. Read the [auth boundary](docs/AUTHENTICATION.md) before changing identity or profile code.
+1. Check the current working tree and preserve user changes. Identify the active milestone, prerequisites, and acceptance criteria before editing. Milestones 3, 4.0, and 4.1 are complete. Milestone 4.2 requires separate explicit owner approval to start. Find the Milestone 2 visual verification record in project status. Read the [auth boundary](docs/AUTHENTICATION.md) before changing identity or profile code.
 2. Make focused changes through normal entry points. Preserve existing behavior and stored data unless the approved requirements change them. Review downstream callers, backward compatibility, and failure or retry behavior before refactoring.
 3. Use the pinned Node.js and pnpm versions. Run `pnpm install --frozen-lockfile` and `pnpm check` when the lockfile and dependencies are available, plus the applicable milestone-specific checks. Use regression coverage for changed behavior and negative cases for trust boundaries. Record actual results and any checks still outstanding.
 4. Update affected docs and keep [project status](docs/PROJECT_STATUS.md) current. Record proposed decisions and owner-approved changes in the [decision log](docs/DECISION_LOG.md).

@@ -1,54 +1,72 @@
 import { Menu, PanelLeftClose, PanelLeftOpen, Terminal, X } from 'lucide-react';
 import { useLayoutEffect, useRef, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router';
+import {
+  Link,
+  NavLink,
+  Outlet,
+  useLocation,
+  useNavigationType,
+} from 'react-router';
 import { IconButton } from '../../shared/ui/Button';
 import { AccountControls } from '../../features/auth/ProfilePage';
+import { workspacePath } from '../../shared/lib/workspace-path';
+import { useWorkspaceSelection } from '../../features/workspaces/workspace-state';
+import { WorkspaceSwitcher } from '../../features/workspaces/WorkspaceSwitcher';
 import { navigation } from '../routes';
 import { ThemeControl } from '../theme/ThemeControl';
 
 // Allow trailing slash matches only for the registered current path.
 function Navigation({
   path,
+  workspaceRoot = '',
   compact = false,
   onSelect,
 }: {
   path: string;
+  workspaceRoot?: string;
   compact?: boolean;
   onSelect?: (href: string) => void;
 }) {
   return (
     <ul className="grid gap-1">
-      {navigation.map(({ href, title, icon: Icon }) => (
-        <li
-          key={href}
-          className={href === '/settings' ? 'ds-nav-group-start' : undefined}
-        >
-          <NavLink
-            to={href}
-            caseSensitive
-            end={path !== href}
-            title={compact ? title : undefined}
-            className={`ds-nav-link ${compact ? 'ds-nav-link-compact' : ''}`}
-            onClick={(event) => {
-              if (
-                !event.defaultPrevented &&
-                event.button === 0 &&
-                !event.ctrlKey &&
-                !event.metaKey &&
-                !event.shiftKey &&
-                !event.altKey
-              ) {
-                onSelect?.(href);
-              }
-            }}
+      {navigation.map(({ href, title, icon: Icon }) => {
+        const target =
+          workspaceRoot && href !== '/settings' && href !== '/utilities'
+            ? workspaceRoot + (href === '/' ? '' : href)
+            : href;
+        return (
+          <li
+            key={href}
+            className={href === '/settings' ? 'ds-nav-group-start' : undefined}
           >
-            <span className="ds-nav-icon" aria-hidden="true">
-              <Icon className="size-4" />
-            </span>
-            <span className={compact ? 'sr-only' : undefined}>{title}</span>
-          </NavLink>
-        </li>
-      ))}
+            <NavLink
+              data-primary-link
+              to={target}
+              caseSensitive
+              end={path !== target}
+              title={compact ? title : undefined}
+              className={`ds-nav-link ${compact ? 'ds-nav-link-compact' : ''}`}
+              onClick={(event) => {
+                if (
+                  !event.defaultPrevented &&
+                  event.button === 0 &&
+                  !event.ctrlKey &&
+                  !event.metaKey &&
+                  !event.shiftKey &&
+                  !event.altKey
+                ) {
+                  onSelect?.(target);
+                }
+              }}
+            >
+              <span className="ds-nav-icon" aria-hidden="true">
+                <Icon className="size-4" />
+              </span>
+              <span className={compact ? 'sr-only' : undefined}>{title}</span>
+            </NavLink>
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -56,20 +74,60 @@ function Navigation({
 export function AppShell() {
   const { pathname } = useLocation();
   const path = pathname.replace(/\/+$/, '') || '/';
+  const { list, active, fallback } = useWorkspaceSelection();
+  const navigationType = useNavigationType();
+  const workspaceRoot = active ? workspacePath(active.id) : '';
+  const scoped = /^\/w\/[^/]+(\/.*)?$/.exec(path);
+  const section = scoped ? (scoped[1] ?? '/') : path;
+  const specialTitles: Record<string, string> = {
+    '/settings/profile': 'Profile settings',
+    '/workspaces': 'Workspaces',
+    '/workspaces/new': 'Create workspace',
+    '/onboarding': 'Create your first workspace',
+  };
   const title =
-    path === '/settings/profile'
-      ? 'Profile settings'
-      : (navigation.find((entry) => entry.href === path)?.title ??
-        'Page not found');
+    scoped && !active
+      ? 'Workspace unavailable'
+      : scoped && section === '/'
+        ? (active?.name ?? 'Overview')
+        : scoped && section === '/settings'
+          ? 'Workspace settings'
+          : scoped && section === '/settings/delete'
+            ? 'Delete workspace'
+            : (specialTitles[path] ??
+              navigation.find((entry) => entry.href === section)?.title ??
+              'Page not found');
   const [collapsed, setCollapsed] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const mobileNav = useRef<HTMLElement>(null);
   const main = useRef<HTMLElement>(null);
+  const previousPath = useRef(path);
+  const awaitingEntryRedirect = useRef(
+    path === '/' ||
+      path === '/projects' ||
+      path === '/snippets' ||
+      path === '/notes' ||
+      path === '/onboarding',
+  );
 
   useLayoutEffect(() => {
-    main.current?.focus();
-  }, [path]);
+    if (previousPath.current === path) {
+      if (
+        awaitingEntryRedirect.current &&
+        !list.isPending &&
+        (list.isError || (previousPath.current === '/onboarding' && !fallback))
+      ) {
+        awaitingEntryRedirect.current = false;
+      }
+      return;
+    }
+    const entryRedirect =
+      awaitingEntryRedirect.current && navigationType === 'REPLACE';
+    awaitingEntryRedirect.current = false;
+    previousPath.current = path;
+    if (!entryRedirect) main.current?.focus();
+  }, [fallback, list.isError, list.isPending, navigationType, path]);
 
   useLayoutEffect(() => {
     document.title = title === 'Overview' ? 'DevSpace' : `${title} | DevSpace`;
@@ -78,7 +136,9 @@ export function AppShell() {
   useLayoutEffect(() => {
     if (!mobileOpen) return;
 
-    mobileNav.current?.querySelector('a')?.focus();
+    mobileNav.current
+      ?.querySelector<HTMLElement>('[data-primary-link]')
+      ?.focus();
     function dismissOnHistoryChange() {
       setMobileOpen(false);
     }
@@ -135,14 +195,13 @@ export function AppShell() {
         className="ds-sidebar hidden shell:flex"
         aria-label="Workspace sidebar"
       >
-        {!collapsed && (
-          <div className="ds-workspace-context">
-            <span className="ds-workspace-label">Workspace</span>
-            <span className="ds-workspace-status">Local preview</span>
-          </div>
-        )}
+        <WorkspaceSwitcher compact={collapsed} />
         <nav id="desktop-navigation" aria-label="Primary navigation">
-          <Navigation path={path} compact={collapsed} />
+          <Navigation
+            path={path}
+            workspaceRoot={workspaceRoot}
+            compact={collapsed}
+          />
         </nav>
         <footer
           className={`ds-sidebar-footer ${collapsed ? 'ds-sidebar-footer-compact' : ''}`}
@@ -164,8 +223,10 @@ export function AppShell() {
             }
           }}
         >
+          <WorkspaceSwitcher onSelect={(href) => closeMobile(href === path)} />
           <Navigation
             path={path}
+            workspaceRoot={workspaceRoot}
             onSelect={(href) => closeMobile(href === path)}
           />
           <div className="mt-3 border-t border-border pt-2">

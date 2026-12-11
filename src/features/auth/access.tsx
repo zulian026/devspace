@@ -47,7 +47,11 @@ export function RequireAuth() {
       <Navigate
         to="/login"
         replace
-        state={{ from: safeDestination(pathname) }}
+        state={
+          state.reason === 'no-session'
+            ? { from: safeDestination(pathname) }
+            : null
+        }
       />
     );
   return <AuthUnavailable />;

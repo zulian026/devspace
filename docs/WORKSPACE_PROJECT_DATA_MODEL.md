@@ -119,7 +119,7 @@ M4.1 onboarding should render an empty workspace state with an explicit create a
 
 ## Migration, types and verification
 
-Follow the [apply and type regeneration instructions](SUPABASE_SETUP.md#milestone-40-workspace-migration). A fresh isolated database must apply the profile migration first, then the workspace migration. The six new TypeScript entries are provisional, derived from the applied isolated PostgreSQL catalog. The existing Supabase-generated profile type is preserved. Replace the provisional artifact with the linked Supabase-generated output after verification.
+Follow the [apply and type regeneration instructions](SUPABASE_SETUP.md#milestone-40-workspace-migration). A fresh isolated database must apply the profile migration first, then the workspace migration. The seven table definitions in the repository match fresh type output generated from the linked Supabase public schema after formatting. The database catalog reports PostgreSQL 17.12 and both migrations in its migration history.
 
 | Context | Verification |
 | --- | --- |
@@ -128,6 +128,6 @@ Follow the [apply and type regeneration instructions](SUPABASE_SETUP.md#mileston
 | Authenticated A and B | Own reads and mutations work; cross-user reads are filtered, unauthorized updates and deletes affect zero rows, and foreign-scope inserts are denied. |
 | Same owner, distinct scopes | Invalid project/workspace pairs, milestone assignments and labels fail through composite FKs even when RLS permits workspace access. |
 | Deletion | Milestone detachment, link deletion, project/workspace cascade and auth-user cascade preserve unrelated data. |
-| Supabase Data API | Pending target migration and smoke tests with two dedicated accounts and one anonymous context. |
+| Supabase Data API | Independent runner exit 0. Both verified accounts managed their own fixtures. Anonymous access and cross-account mutations were denied, cross-project and protected-field checks passed, and cascades and fixture cleanup were verified. |
 
-The [pgTAP suites](../supabase/tests/database) roll back fixture data. The agent executed them in isolated PostgreSQL with simulated claims. Hosted role configuration, project PostgreSQL version, migration history, exact generated output and Data API return behavior still need confirmation on the authorized Supabase target. [PostgreSQL FK syntax](https://www.postgresql.org/docs/15/ddl-constraints.html).
+The [pgTAP suites](../supabase/tests/database) roll back fixture data. The agent executed them in isolated PostgreSQL with simulated claims. The hosted catalog confirms the schema, policies, effective grants and FK actions. The independent two-account PostgREST run verifies the mutation and deletion behavior on the linked hosted schema. [PostgreSQL FK syntax](https://www.postgresql.org/docs/15/ddl-constraints.html).

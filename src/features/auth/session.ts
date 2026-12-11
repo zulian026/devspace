@@ -3,7 +3,8 @@ import type { BrowserClient } from '../../shared/lib/supabase/client';
 
 export type Identity = { id: string; email: string };
 export type AuthState =
-  | { status: 'initializing' | 'unavailable' | 'signed-out' | 'error' }
+  | { status: 'initializing' | 'unavailable' | 'error' }
+  | { status: 'signed-out'; reason: 'no-session' | 'session-ended' }
   | { status: 'authenticated' | 'recovery'; user: Identity };
 
 export const AuthContext = createContext<{

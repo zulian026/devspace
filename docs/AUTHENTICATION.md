@@ -13,7 +13,7 @@ Signup sends a validated display name as untrusted metadata. Supabase manages pa
 
 Automatic callback detection is disabled. The callback scrubs code and related parameters from the browser entry, then exchanges once per mounted callback, including React StrictMode's effect replay. Supabase validates the code and verifier and emits the trusted recovery event for reset. A missing, stale or rejected link can be replaced by a fresh request. Recovery locks the workspace UI pending reset or cancellation. Updating the password ends the local session upon successful sign-out.
 
-Sign-out uses SDK scope `local` and removes in-memory private profile data when the auth event arrives. Existing access tokens can remain valid until expiration. SDK browser storage holds the session and PKCE verifier. DevSpace stores a recovery user identifier only for the active recovery path and clears it on sign-out. The theme remains browser-local and survives sign-out.
+Sign-out uses SDK scope `local` and removes in-memory private profile data when the auth event arrives. A session-ending event opens sign-in without the previous session's return destination. A fresh visit to an allowlisted protected deep link can still resume that destination after sign-in. Existing access tokens can remain valid until expiration. SDK browser storage holds the session and PKCE verifier. DevSpace stores a recovery user identifier only for the active recovery path and clears it on sign-out. The theme remains browser-local and survives sign-out.
 
 ## Database authorization
 

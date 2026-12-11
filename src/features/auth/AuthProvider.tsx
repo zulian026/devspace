@@ -23,11 +23,14 @@ export function AuthProvider({
     let changed = false;
     let recovery = recoveryUser();
 
-    function publish(session: Session | null) {
+    function publish(session: Session | null, sessionEnded = false) {
       if (!session) {
         recovery = null;
         rememberRecovery(null);
-        setState({ status: 'signed-out' });
+        setState({
+          status: 'signed-out',
+          reason: sessionEnded ? 'session-ended' : 'no-session',
+        });
         return;
       }
       const user = { id: session.user.id, email: session.user.email ?? '' };
@@ -51,11 +54,8 @@ export function AuthProvider({
       if (event === 'PASSWORD_RECOVERY' && session) {
         recovery = session.user.id;
         rememberRecovery(recovery);
-      } else if (event === 'SIGNED_OUT') {
-        recovery = null;
-        rememberRecovery(null);
       }
-      publish(session);
+      publish(session, event === 'SIGNED_OUT');
     });
 
     void client.auth
