@@ -84,3 +84,25 @@ The [catalog query](../supabase/verification/hosted_catalog.sql) is intended for
 ## Milestone 4.1 verification
 
 The workspace component suite exercises authentication gating, list failures, onboarding, exact collection invalidation, settings, confirmed and failed deletes, fallback navigation, logout, and delayed results across identity changes. The default suite uses mocked SDK boundaries. Deterministic regressions cover both account-switch directions and both deletion fallback outcomes after the confirmation observer unmounts. The separate hosted Data API matrix passed with two real test accounts and an anonymous client and confirmed fixture cleanup. The [signed-in browser checklist](WORKSPACE_MANAGEMENT.md#remaining-signed-in-browser-checks) passed in Chromium using the development target. Simulated browser responses covered loading and failure states separately. [Re-verification results](PROJECT_STATUS.md#m41-remediation-and-re-verification)
+
+## Milestone 4.2 project verification
+
+`pnpm check` runs the deterministic root suite. Project UI tests use jsdom, an isolated identity-keyed QueryClient and mocked service responses. The SDK service tests capture requests at the transport boundary without network access and check scope filters, allowed payloads, session protection, zero-row outcomes and safe error mapping. These suites do not establish deployed RLS behavior.
+
+The opt-in hosted service run used the existing configured HTTPS origin guard, a publishable key and two distinct verified accounts. It confirmed project CRUD, archive, restore, wrong-workspace and cross-account denial, protected-column enforcement, parent and sibling preservation, and cleanup of all three disposable workspaces. The run exited 0. The 123 isolated pgTAP assertions and the broader hosted cascade matrix remain recorded under M4.0.
+
+### Chromium project browser matrix
+
+| Case | Reproduction steps on the approved development target | Chromium 159 production preview |
+| --- | --- | --- |
+| P1 · Empty and create | Open Projects in an empty fixture workspace. Submit an empty form, check feedback and field focus, then create a project and confirm its detail opens. | Passed |
+| P2 · Search and sort | Use two fixture projects. Search by description, change status and sort, then check the resulting rows and URL parameters. | Passed |
+| P3 · Detail and history | Open a project from the list, check title and main focus, then use Back, Forward and refresh. | Passed |
+| P4 · Edit | Change name, description and status in Project settings. Verify success feedback and the detail after reload. | Passed |
+| P5 · Archive and restore | Archive a project, check the archived and default lists, and restore it to a chosen status. Open the detail directly. | Passed |
+| P6 · Delete | Cancel once, verify nonmatching confirmation is disabled, block project requests once to check recovery, then retry and verify the empty parent Projects list. | Passed |
+| P7 · Workspace isolation | Switch between two account-owned fixture workspaces. Open a project UUID under the wrong workspace and verify the neutral unavailable page. | Passed |
+| P8 · Account isolation | Sign out, sign in as the second verified account, and verify the previous project's deep link reveals no private data. Verify the second account's own workspace. | Passed |
+| P9 · Accessibility and reflow | Check list, create, detail, edit and delete at 1920 × 1080, 1440 × 900, 1366 × 768, 1024 × 768, 768 × 1024, 390 × 844, and 360 × 800. Use long text, Light, Dark and System preferences, mobile navigation and keyboard Escape. Check enlarged layout and reduced-motion preference. | Passed with CSS zoom and emulated motion preference. |
+
+See the [project status record](PROJECT_STATUS.md#milestone-42-project-management) for browser and quality results. Use disposable fixture data and verify cleanup after any hosted rerun.

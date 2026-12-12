@@ -66,3 +66,7 @@ Auth screens use the workspace brand, shared native controls and a single fluid 
 ## Workspace management patterns
 
 The floating rail uses a native disclosure for workspace links and displays the active workspace with a compact initial mark. The disclosure has a bounded scrollable list, explicit actions, and keyboard dismissal. Mobile places it within the existing navigation disclosure. Management uses a list with separators. Settings uses labeled native controls and inline validation. Permanent deletion uses a dedicated confirmation route with the exact workspace name and a destructive action. Theme tokens and existing focus indicators are shared with the rest of the shell.
+
+## Project management patterns
+
+Projects use a flat, divided list with compact status labels and native search, filter and sort controls. Name and description wrap without changing their accessible text. The toolbar and rows reflow on narrow viewports. Breadcrumbs carry workspace context and project-child routes retain the Projects navigation state. Archive uses a distinct status action. Permanent deletion uses the workspace confirmation pattern with the exact project name and a clear parent-workspace reference.

@@ -83,5 +83,16 @@ export function safeDestination(candidate: unknown) {
     /^\/w\/([^/]+)(?:\/(projects|snippets|notes|settings(?:\/delete)?))?$/.exec(
       path,
     );
-  return destinations.includes(path) || isWorkspaceId(scoped?.[1]) ? path : '/';
+  const project =
+    /^\/w\/([^/]+)\/projects\/(new|[^/]+)(\/settings(?:\/delete)?)?$/.exec(
+      path,
+    );
+  const allowedProject =
+    isWorkspaceId(project?.[1]) &&
+    (isWorkspaceId(project?.[2]) || (project?.[2] === 'new' && !project[3]));
+  return destinations.includes(path) ||
+    isWorkspaceId(scoped?.[1]) ||
+    allowedProject
+    ? path
+    : '/';
 }

@@ -20,6 +20,16 @@ import {
 
 const scoped = '/w/' + sampleWorkspace.id;
 
+async function traverseHistory(direction: 'back' | 'forward') {
+  await act(async () => {
+    const navigated = new Promise<void>((resolve) => {
+      window.addEventListener('popstate', () => resolve(), { once: true });
+    });
+    window.history[direction]();
+    await navigated;
+  });
+}
+
 async function renderWorkspace(legacyHeading?: string) {
   const view = render(<App client={testClient(sessionFor()).client} />);
   await screen.findByRole('main');
@@ -84,6 +94,7 @@ test('opens a module, updates URL and active state, and moves focus to its main 
   const nav = screen.getByRole('navigation', { name: 'Primary navigation' });
   const projects = within(nav).getByRole('link', { name: 'Projects' });
   fireEvent.click(projects);
+  await screen.findByRole('heading', { level: 1, name: 'Projects' });
 
   expect(window.location.pathname).toBe(scoped + '/projects');
   expect(document.title).toBe('Projects | DevSpace');
@@ -103,13 +114,13 @@ test('opens a module, updates URL and active state, and moves focus to its main 
   expect(screen.getByRole('heading', { level: 1, name: 'Notes' })).toBeTruthy();
   expect(document.title).toBe('Notes | DevSpace');
 
-  act(() => window.history.back());
+  await traverseHistory('back');
   await waitFor(() => expect(document.title).toBe('Projects | DevSpace'));
   expect(window.location.pathname).toBe(scoped + '/projects');
   expect(projects.getAttribute('aria-current')).toBe('page');
   expect(document.activeElement).toBe(screen.getByRole('main'));
 
-  act(() => window.history.forward());
+  await traverseHistory('forward');
   await waitFor(() => expect(document.title).toBe('Notes | DevSpace'));
   expect(window.location.pathname).toBe(scoped + '/notes');
   expect(notes.getAttribute('aria-current')).toBe('page');
@@ -240,6 +251,7 @@ test('preserves initial skip-link focus order on root and restored routes under 
 
   const nav = screen.getByRole('navigation', { name: 'Primary navigation' });
   fireEvent.click(within(nav).getByRole('link', { name: 'Projects' }));
+  await screen.findByRole('heading', { level: 1, name: 'Projects' });
   expect(
     screen.getByRole('heading', { level: 1, name: 'Projects' }),
   ).toBeTruthy();
@@ -263,7 +275,7 @@ test('preserves initial skip-link focus order on root and restored routes under 
   expect(screen.getByRole('heading', { level: 1, name: 'Notes' })).toBeTruthy();
   expect(document.activeElement).toBe(screen.getByRole('main'));
 
-  act(() => window.history.back());
+  await traverseHistory('back');
   await waitFor(() =>
     expect(
       screen.getByRole('heading', { level: 1, name: 'Projects' }),

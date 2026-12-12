@@ -63,7 +63,7 @@ M0–M7 define MVP product scope. M8–M10 add post-MVP functionality. M11–M12
 | --- | --- |
 | 4.0 Database & Data Architecture | Complete. Verified the schema, migration, generated types, SQL isolation, and hosted Data API behavior. |
 | 4.1 Workspace Management | Complete with owner approval. Owner-scoped CRUD, explicit onboarding and identity-scoped caching passed the automated, hosted and signed-in browser verification gates. [Closure record](PROJECT_STATUS.md#m41-closure-and-checkpoint-audit) |
-| 4.2 Project Management | Project CRUD and scoped navigation with permission checks. |
+| 4.2 Project Management | Project CRUD, archive and restore, scoped navigation, and permission checks. See the [implementation and validation record](PROJECT_STATUS.md#milestone-42-project-management). |
 | 4.3 Task Management | Scoped task CRUD, labels, calendar due dates and status/priority validation. |
 | 4.4 Kanban & List View | Ordered list and board views with keyboard-equivalent task movement. Evaluate drag-and-drop tooling. |
 | 4.5 Milestones & Progress Tracking | Milestone management and derived progress with an empty state. |

@@ -65,3 +65,7 @@ The workspace migration is in `supabase/migrations/`. Its pgTAP suite sits besid
 ## Milestone 4.1 additions
 
 `src/app/WorkspaceApp.tsx` is the lazy authenticated route branch. `src/app/providers/AccountQueries.tsx` owns the private QueryClient. `src/features/workspaces/` contains the workspace service and state, route guards, form pages, switcher and integration-style component tests. `src/shared/lib/workspace-path.ts` defines shared route identity validation. [Workspace management](WORKSPACE_MANAGEMENT.md)
+
+## Milestone 4.2 additions
+
+`src/features/projects/` contains the feature domain and validation (`project-model.ts`), typed data access (`project-service.ts`), cache and mutation hooks (`project-queries.ts`), lazy route composition and screens (`ProjectRoutes.tsx`), and behavioral tests (`Project.test.tsx`) and SDK request tests (`project-service.test.ts`). `src/app/WorkspaceApp.tsx` composes the project branch inside the existing workspace guard.

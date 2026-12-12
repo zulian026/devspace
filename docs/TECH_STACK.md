@@ -78,3 +78,7 @@ The current lockfile also pins Supabase CLI 3.5.0 as a development dependency. U
 ## Milestone 4.1 addition
 
 `@tanstack/react-query` 5.108.7 (MIT) adds account-scoped collection caching, mutation lifecycle and request cancellation. Registry metadata declares React 18 or 19 support and pins `@tanstack/query-core` 5.108.7. Local state would require owning cache invalidation and cancellation in each consumer. No devtools, form framework or persistent cache was added. The protected branch loads Query with the workspace shell. [Measured build](PROJECT_STATUS.md#milestone-41-workspace-management)
+
+## Milestone 4.2 reuse
+
+Project routes reuse React Router 8.5.3, the existing generated Supabase types and Supabase JS 2.120.0, Zod 4.6.7 and TanStack Query 5.108.7. The manifest and lockfile are unchanged. The project branch loads on demand under the authenticated workspace. See [production measurements](PROJECT_STATUS.md#milestone-42-project-management).

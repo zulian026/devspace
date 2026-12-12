@@ -18,14 +18,15 @@ DevSpace is a production-oriented personal workspace for developers. Before impl
 
 ## Milestone workflow
 
-1. Check the current working tree and preserve user changes. Identify the active milestone, prerequisites, and acceptance criteria before editing. Milestones 3, 4.0, and 4.1 are complete. Milestone 4.2 requires separate explicit owner approval to start. Find the Milestone 2 visual verification record in project status. Read the [auth boundary](docs/AUTHENTICATION.md) before changing identity or profile code.
+1. Check the current working tree and preserve user changes. Identify the active milestone, prerequisites, and acceptance criteria before editing. Milestones 3, 4.0, and 4.1 are complete. Milestone 4.2 is ready for owner review. Read the [project boundary](docs/PROJECT_MANAGEMENT.md) before changing project routes, mutations, or cache keys. Milestone 4.3 requires separate explicit owner approval to start. Find the Milestone 2 visual verification record in project status. Read the [auth boundary](docs/AUTHENTICATION.md) before changing identity or profile code.
 2. Make focused changes through normal entry points. Preserve existing behavior and stored data unless the approved requirements change them. Review downstream callers, backward compatibility, and failure or retry behavior before refactoring.
 3. Use the pinned Node.js and pnpm versions. Run `pnpm install --frozen-lockfile` and `pnpm check` when the lockfile and dependencies are available, plus the applicable milestone-specific checks. Use regression coverage for changed behavior and negative cases for trust boundaries. Record actual results and any checks still outstanding.
-4. Update affected docs and keep [project status](docs/PROJECT_STATUS.md) current. Record proposed decisions and owner-approved changes in the [decision log](docs/DECISION_LOG.md).
+4. Update affected docs and keep [project status](docs/PROJECT_STATUS.md) current. Record proposed decisions and owner-approved changes in the [decision log](docs/DECISION_LOG.md). Save milestone reports in [docs/reports/](docs/reports/).
 
 Work is done when the active milestone's deliverables and acceptance criteria are met, applicable checks have evidence, scope and security have been reviewed, and the next milestone remains gated by its documented prerequisites.
 
-## Codex and Antigravity
+## Ownership and approvals
 
-- Codex coordinates development, owns architecture and core implementation, and reviews the integrated result. Delegate suitable frontend and QA work through Orca to one `antigravity` worker at a time. The project owner approves scope, major architectural decisions, and the final merge.
-- Follow the [agent workflow](docs/AGENT_WORKFLOW.md) for task briefs, worktree placement, result delivery, recovery, and quality gates. The repository's product, architecture, security, and milestone rules take precedence over general role assignments.
+- Codex is the sole implementation and verification agent. Codex handles debugging, UI/UX and accessibility review, security review, testing, and documentation. ChatGPT can provide additional independent repository review through the GitHub integration.
+- The project owner approves scope and major architectural decisions. Obtain explicit owner approval before committing, pushing, merging, performing destructive operations, or starting another milestone.
+- Follow the [development workflow](docs/AGENT_WORKFLOW.md) for milestone verification, reporting, and approval boundaries.

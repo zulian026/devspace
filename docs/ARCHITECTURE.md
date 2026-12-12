@@ -77,3 +77,7 @@ The app continues to use the Milestone 3 identity, profile and preview surfaces.
 ## Milestone 4.1 workspace boundary
 
 The signed-in route branch loads the workspace shell and an identity-scoped QueryClient. The workspace collection is keyed by account, and the active workspace is derived from its validated URL or a saved per-account UUID. Legacy preview URLs resolve a workspace before navigation. Global preferences and utilities remain independent. Route-level lazy loading separates the protected shell and workspace forms from the entry bundle. [Workspace management](WORKSPACE_MANAGEMENT.md)
+
+## Milestone 4.2 project boundary
+
+The authenticated workspace route lazy-loads the project branch. The router validates the workspace before project reads and preserves that scope for every URL and request. The feature owns Zod validation, the typed Supabase service, TanStack Query keys, mutations and UI. The auth adapter and identity-keyed QueryClient remain the authority for the session boundary. Search runs against the workspace list in memory, and the URL carries only status and sort. [Project management](PROJECT_MANAGEMENT.md)

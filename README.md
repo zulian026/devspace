@@ -4,7 +4,7 @@
 
 DevSpace is a planned open-source web application for individual developers to organize software projects, code snippets, and technical notes and use common developer utilities from the same workspace.
 
-DevSpace provides a responsive workspace shell, module preview pages, and browser-local appearance preferences. The project owner approved the Milestone 2 technical foundation for Milestone 3. The project owner verified authentication, profile editing and cross-account RLS isolation on the hosted development project. The closure audit records independent local checks and separate Milestone 2 visual follow-up. Milestone 4.0 adds the workspace and project database foundation. Both migration suites pass in isolated PostgreSQL. The linked Supabase catalog and generated schema types are verified. The hosted two-account Data API and cleanup checks passed, completing Milestone 4.0. Milestone 4.1 adds Supabase-backed workspace onboarding, selection, settings and deletion. Signed-in Chromium verification passed after remediation. See [project status](docs/PROJECT_STATUS.md).
+DevSpace provides a responsive workspace shell, module preview pages, and browser-local appearance preferences. The project owner approved the Milestone 2 technical foundation for Milestone 3. The project owner verified authentication, profile editing and cross-account RLS isolation on the hosted development project. The closure audit records independent local checks and separate Milestone 2 visual follow-up. Milestone 4.0 adds the workspace and project database foundation. Both migration suites pass in isolated PostgreSQL. The linked Supabase catalog and generated schema types are verified. The hosted two-account Data API and cleanup checks passed, completing Milestone 4.0. Milestone 4.1 adds Supabase-backed workspace onboarding, selection, settings and deletion. Signed-in Chromium verification passed after remediation. Milestone 4.2 implements workspace-scoped project management, including search, status filtering, editing, archival and confirmed deletion. See [project status](docs/PROJECT_STATUS.md).
 
 ## Local development
 
@@ -39,6 +39,7 @@ Set the development Supabase API origin and publishable key in `.env.local`. Bot
 | Document | Purpose |
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | Repository workflow and engineering rules |
+| [Development workflow](docs/AGENT_WORKFLOW.md) | Codex responsibilities, independent review, and owner approvals |
 | [Product requirements](docs/PRODUCT_REQUIREMENTS.md) | Users, workflows, and release scope |
 | [Authentication](docs/AUTHENTICATION.md) | Session, routes, profile and RLS |
 | [Supabase setup](docs/SUPABASE_SETUP.md) | Development configuration and verification |
@@ -55,4 +56,7 @@ Set the development Supabase API origin and publishable key in `.env.local`. Bot
 | [Testing strategy](docs/TESTING_STRATEGY.md) | Test layers, fixtures, and release evidence |
 | [Coding standards](docs/CODING_STANDARDS.md) | TypeScript, React, SQL, and review conventions |
 | [Decision log](docs/DECISION_LOG.md) | Confirmed constraints and proposed decisions |
+| [Project management](docs/PROJECT_MANAGEMENT.md) | Project workflows, scope and verification |
 | [Project status](docs/PROJECT_STATUS.md) | Progress, risks, and next actions |
+| [Milestone reports](docs/reports/) | Milestone deliverables, verification evidence, and closure assessments |
+| [Milestone 4.2 report](docs/reports/MILESTONE_4.2_REPORT.md) | Project management acceptance evidence and GitHub publication plan |

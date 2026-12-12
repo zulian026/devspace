@@ -46,3 +46,7 @@ This checklist drove the completed M4.1 browser run. See the [re-verification re
 5. Repeat the workspace switcher, onboarding, management, settings and confirmation layout at 1366 × 768, 1024 × 768, 768 × 1024, 390 × 844 and 360 × 800. Check long names, keyboard focus, Escape, outside dismissal, text zoom, reduced motion, and Light, Dark and System themes. The full M2 visual matrix remains tracked separately.
 
 The workspace collection is intended for the personal workspace scale and uses one request. Large-account pagination and section-specific workspace queries can be reconsidered with observed usage. Project/task CRUD, operational task views, other product modules and deployment remain separate milestones.
+
+## Workspace and project navigation
+
+Projects now use the workspace-scoped route branch. Changing the active workspace never carries a project ID into the new workspace. A mismatched project deep link keeps the requested workspace context and shows a neutral unavailable state. [Project management](PROJECT_MANAGEMENT.md)

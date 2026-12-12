@@ -116,3 +116,17 @@ Owner feedback supersedes the centered frame treatment. DevSpace fills the brows
 - Let the workspace route observe confirmed deletion in its account-scoped mutation cache. Match the originating history entry and workspace so a late completion cannot redirect a different page or identity. Resolve the post-delete destination through the existing workspace entry route.
 - Keep Workspace settings as the second overview shortcut and retain global Appearance settings. The owner approved remediation, applying the reviewed UI hunks without a Git merge, and rerunning the browser and RLS checks on the development environment with disposable fixtures only. [Verification record](PROJECT_STATUS.md#m41-remediation-and-re-verification)
 - The owner accepted the remediation and approved formal M4.1 closure pending the final repository checks. Approval of the checkpoint plan, child worktree cleanup, and M4.2 start are separate decisions. [Closure record](PROJECT_STATUS.md#m41-closure-and-checkpoint-audit)
+
+## Milestone 4.2 decisions
+
+- Reuse the deployed projects schema, status values and RLS. Restore chooses an explicit non-archived status. Permanent deletion uses the existing cascade.
+- Keep search local for privacy and place normalized status and sort in the URL. Read bounded database pages until exhausted so workspace search remains complete at the current scale.
+- Preserve account-scoped QueryClient disposal. Bind mutations to the initiating identity and workspace, and scope delete navigation to its route entry.
+- Keep the feature lazy under the workspace guard and preserve the shell, authentication flow, schema and dependencies. [Project management](PROJECT_MANAGEMENT.md)
+- Keep destructive confirmation on its own route. This preserves the existing workspace pattern for detail, cancellation, recovery and focus without introducing a modal.
+
+## Development workflow update — 2026-12-12
+
+The project owner retired Orca and Antigravity from the active workflow. Codex owns implementation, debugging, UI/UX and accessibility review, security review, testing, and documentation. ChatGPT provides additional independent repository review through the GitHub integration. The project owner retains explicit approval for commits, pushes, merges, destructive operations, and milestone transitions.
+
+The approved architecture, coding and security standards, and quality gates carry forward. Preserve previous milestone evidence and continue M4.2 from its existing implementation and verification results. Store milestone reports in [docs/reports/](reports/). [Development workflow](AGENT_WORKFLOW.md)

@@ -11,6 +11,8 @@ import { ModulePage, NotFoundPage, OverviewPage, SettingsPage } from './Pages';
 import { AccountQueries } from './providers/AccountQueries';
 import { modules, settings } from './routes';
 
+const ProjectRoutes = lazy(() => import('../features/projects/ProjectRoutes'));
+
 const WorkspaceManagementPage = lazy(() =>
   import('../features/workspaces/WorkspacePages').then((module) => ({
     default: module.WorkspaceManagementPage,
@@ -71,8 +73,19 @@ export default function WorkspaceApp() {
             element={<WorkspaceRoute />}
           >
             <Route index element={<OverviewPage />} />
+            <Route
+              path="projects/*"
+              caseSensitive
+              element={
+                <Suspense fallback={<p role="status">Loading projects…</p>}>
+                  <ProjectRoutes />
+                </Suspense>
+              }
+            />
             {modules
-              .filter(({ href }) => href !== '/utilities')
+              .filter(
+                ({ href }) => href !== '/utilities' && href !== '/projects',
+              )
               .map((module) => (
                 <Route
                   key={module.href}

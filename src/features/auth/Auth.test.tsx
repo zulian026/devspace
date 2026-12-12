@@ -83,7 +83,12 @@ test('does not overwrite a later sign-out with a stale restored session', async 
 });
 
 test('rejects unsafe and unsupported return paths', () => {
+  const projects = '/w/' + sampleWorkspace.id + '/projects';
+  const detail = projects + '/a1000000-0000-4000-8001-000000000001';
   expect(safeDestination('/settings/profile/')).toBe('/settings/profile');
+  for (const path of [projects + '/new', detail, detail + '/settings/delete']) {
+    expect(safeDestination(path + '/')).toBe(path);
+  }
   for (const value of [
     '//evil.test',
     'https://evil.test',
@@ -91,6 +96,9 @@ test('rejects unsafe and unsupported return paths', () => {
     '/%2fexample.test',
     '/login',
     '/notes?x=bad',
+    projects + '/new/settings',
+    projects + '/%2fexample.test',
+    detail + '/unknown',
     {},
   ]) {
     expect(safeDestination(value)).toBe('/');

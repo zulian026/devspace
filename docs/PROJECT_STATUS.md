@@ -2,11 +2,12 @@
 
 | Item | Status |
 | --- | --- |
-| Current milestone | M4.1 Workspace Management is complete with owner approval. The Git checkpoint awaits plan approval. |
-| Completed milestones | M0 Product Discovery & Architecture, M1 Project Foundation including M1.1, M3 Authentication & User Management, M4.0 Database & Data Architecture, and M4.1 Workspace Management. |
+| Current milestone | M4.2 Project Management is ready for owner review. GitHub publication awaits explicit approval. |
+| Completed milestones | M0 Product Discovery & Architecture, M1 Project Foundation including M1.1, M3 Authentication & User Management, M4.0 Database & Data Architecture, M4.1 Workspace Management, and M4.2 Project Management. |
 | Carried forward | The owner authorized M3 after verification of the M2 React Router foundation. The carried-forward authenticated shell checks were rerun in Chromium during M4.1 remediation. |
-| Pending milestones | M4.2 requires separate owner approval. Hosted CI and deployment CSP remain separate. |
-| Implementation and release | The React shell, module previews, themes, Supabase-backed authentication adapter, profile UI and private profile migration are implemented. Workspace onboarding, CRUD, settings and selection are available. Other product modules and deployment remain pending. |
+| Development workflow | Codex handles implementation and verification. ChatGPT provides additional independent review through the GitHub integration. See the [workflow](AGENT_WORKFLOW.md) and [milestone reports](reports/). |
+| Pending milestones | M4.3 requires separate owner approval. Hosted CI and deployment CSP remain separate. |
+| Implementation and release | The React shell, module previews, themes, Supabase-backed authentication adapter, profile UI and private profile migration are implemented. Workspace management and workspace-scoped project CRUD, settings and archive are available. Other product modules and deployment remain pending. |
 
 ## Architecture baseline
 
@@ -173,7 +174,7 @@ The recorded M4.0 hosted runner exited 0 with fixture cleanup, meeting the prere
 | Browser | Production preview redirected a signed-out workspace settings deep link to login. Login keyboard validation, Light/System-to-Dark control and lack of horizontal overflow were checked at 1366 × 768 and 360 × 800. The inspected tab reported zero console errors. The browser had no authenticated test session. |
 | Performance | Guest entry 582.84 kB (169.73 kB gzip). Protected branch 62.57 kB (18.92 kB gzip) and workspace form chunk 7.43 kB (2.41 kB gzip). Total JS 652.84 kB (191.06 kB gzip). CSS 23.42 kB (5.73 kB gzip). Final build 1.20 s. The M4.0 entry was 595.60 kB (172.82 kB gzip); splitting reduces guest startup JS while the full feature increases the bundle total. The Vite warning above 500 kB remains. |
 
-The earlier M4.1 evidence left the [signed-in browser checklist](WORKSPACE_MANAGEMENT.md#remaining-signed-in-browser-checks) open. The remediation and re-verification below supersede that gap. M4.2 has not started.
+The earlier M4.1 evidence left the [signed-in browser checklist](WORKSPACE_MANAGEMENT.md#remaining-signed-in-browser-checks) open. The remediation and re-verification below supersede that gap. M4.2 had not started at that point.
 
 ### M4.1 remediation and re-verification
 
@@ -187,7 +188,7 @@ The integrated signed-in Chromium 159 run passed W1–W7 on the approved develop
 
 ### M4.1 closure and checkpoint audit
 
-The owner accepted remediation and approved formal M4.1 closure. The Git checkpoint, cleanup of the retained Antigravity worktree, and M4.2 start each await separate approval.
+The owner accepted remediation and approved formal M4.1 closure. At the M4.1 checkpoint audit, the checkpoint, retained Antigravity worktree cleanup and M4.2 start were separate approval decisions. See the current M4.2 record for the repository baseline.
 
 | Check | Recorded result |
 | --- | --- |
@@ -207,3 +208,24 @@ The owner accepted remediation and approved formal M4.1 closure. The Git checkpo
 Browser and hosted Data API evidence above came from the remediation run on the approved development target. The local pgTAP suite was last run in isolation during M4.0. Hosted CI, fresh local pgTAP, cross-browser checks, and deployment CSP verification were outside the M4.1 finalization run. The existing Vite entry-chunk warning and Node experimental localStorage warning remain.
 
 Finalization reran `pnpm install --frozen-lockfile`, `pnpm check`, and `git diff --check` on Node.js 26.13.0 and pnpm 12.16.1. All passed, including 45 tests across six files and a production build. The Vite entry chunk measured 582.96 kB minified and 169.80 kB gzip. The audit found the Antigravity UI changes in `main`, no unique child commits or source hunks, and no credential, environment, or browser artifact candidates. The three proposed checkpoint patches reproduced the candidate tree on an isolated copy of `HEAD`.
+
+## Milestone 4.2 Project Management
+
+The owner authorized M4.2 after M4.1 closure. The clean local start matched the cached `origin/main` at `51f9d49`. The frozen install and initial `pnpm check` exited 0, with all 45 existing tests passing. The earlier hosted data, W1–W7, and M2 V1–V5 evidence remains on record. Orca reported `runtime_unavailable` while starting the requested Antigravity QA worker. Codex ran the checks directly.
+
+| Check | Evidence |
+| --- | --- |
+| Scope | Workspace-scoped Projects list, create, detail, settings, archive, restore and confirmed permanent deletion. Search stays local and status and sort use bounded URL values. |
+| Data and security | Migrations, grants, policies and database types are unchanged. The hosted project service check exited 0 using two verified accounts. CRUD, archive, restore, anonymous read denial, cross-account and cross-workspace isolation, protected-column denial and parent/sibling preservation passed. All three disposable service workspaces were removed. |
+| Local gate | `pnpm check` exited 0 on Node.js 26.13.0 and pnpm 12.16.1. Formatter, ESLint, strict TypeScript, 57 tests in eight files, and production build passed. The jsdom history checks now await the actual popstate event. |
+| Signed-in browser | Chromium 159 production preview passed P1–P9. The seven requested sizes showed no horizontal overflow across five project screens with long fixture text. Mobile Escape restored focus. Light, Dark and System preferences, CSS zoom at 200%, and the reduced-motion media preference were checked. Browser zoom and assistive technology were outside this run. |
+| Browser diagnostics | A separate Chromium check exited 0. Preview used only the loopback and approved development origins and had no severe console entries. The Vite dev deep link returned HTTP 200 and rendered after sign-in. All browser fixtures were confirmed removed, including the three from a terminated diagnostic rerun. Three fixture screenshots were reviewed outside Git. |
+| Performance | Vite emitted the guest entry at 584.00 kB (170.14 kB gzip), the authenticated shell at 64.11 kB (19.46 kB gzip), workspace pages at 7.41 kB (2.41 kB gzip), and the lazy Projects route at 19.88 kB (6.09 kB gzip). Total JS was 675.40 kB (198.10 kB gzip), versus 654.03 kB (191.52 kB gzip) on the M4.1 baseline. CSS was 25.46 kB (6.13 kB gzip), versus 23.42 kB (5.73 kB gzip). Final observed build was 1.01 s, versus 1.85 s at baseline. The existing entry-chunk warning remains. |
+| Dependency audit | `pnpm audit --json` exited 0 with zero advisories reported for the unchanged lockfile. Seven direct runtime dependencies. |
+| Release follow-up | Hosted CI for the M4.2 working tree, cross-browser and assistive-technology runs, and deployment CSP verification remain outside this run. |
+
+See [Project management](PROJECT_MANAGEMENT.md), the [test matrix](TESTING_STRATEGY.md#chromium-project-browser-matrix), and the [complete M4.2 report](reports/MILESTONE_4.2_REPORT.md). Milestone 4.3 requires explicit owner approval.
+
+The 2026-12-12 synchronization review confirmed live GitHub main at `51f9d49` and reran the frozen install, `pnpm check` and registry audit successfully. The local worktree contains the unpublished milestone changes. The [publication plan](reports/MILESTONE_4.2_REPORT.md#proposed-publication-plan) awaits owner approval.
+
+**Closure assessment** — The M4.2 technical acceptance evidence is recorded. The milestone is ready for owner review. M4.3 remains gated by separate owner authorization.

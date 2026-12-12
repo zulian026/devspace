@@ -43,7 +43,9 @@ function Navigation({
               data-primary-link
               to={target}
               caseSensitive
-              end={path !== target}
+              end={
+                href === '/projects' && workspaceRoot ? false : path !== target
+              }
               title={compact ? title : undefined}
               className={`ds-nav-link ${compact ? 'ds-nav-link-compact' : ''}`}
               onClick={(event) => {
@@ -96,6 +98,9 @@ export function AppShell() {
             ? 'Delete workspace'
             : (specialTitles[path] ??
               navigation.find((entry) => entry.href === section)?.title ??
+              (scoped && section.startsWith('/projects/')
+                ? 'Projects'
+                : undefined) ??
               'Page not found');
   const [collapsed, setCollapsed] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);

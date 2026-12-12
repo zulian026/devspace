@@ -183,8 +183,15 @@ export function testClient(session: Session | null = null) {
     return builder;
   }
 
-  const from = vi.fn((table: string) =>
-    table === 'workspaces'
+  const emptyProjects = {
+    eq: () => emptyProjects,
+    order: () => emptyProjects,
+    limit: () => emptyProjects,
+    abortSignal: () => Promise.resolve({ data: [], status: 200, error: null }),
+  };
+  const from = vi.fn((table: string) => {
+    if (table === 'projects') return { select: () => emptyProjects };
+    return table === 'workspaces'
       ? {
           select: () => ({
             eq: (_field: string, owner: string) => ({
@@ -215,8 +222,8 @@ export function testClient(session: Session | null = null) {
               }),
             }),
           }),
-        },
-  );
+        };
+  });
   return {
     client: { auth, from } as unknown as BrowserClient,
     auth,
